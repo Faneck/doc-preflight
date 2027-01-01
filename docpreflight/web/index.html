@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="docpreflight-token" content="{{TOKEN}}"><title>DocPreflight · Local document preflight</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><div class="mark">DP</div><div><strong>DocPreflight</strong><small> v0.1 · <span data-i="prototype">prototype</span></small></div></div><div class="header-right"><span class="local"><i></i><span data-i="local">Local only</span></span><label class="sr" for="lang">Language</label><select id="lang"><option value="en">English</option><option value="ru">Русский</option></select></div></header>
+<main>
+<section class="hero"><p class="eyebrow" data-i="eyebrow">DOCUMENT PREFLIGHT</p><h1 data-i="heading">Know what you’re about to share.</h1><p class="lead" data-i="subheading">Find possible sensitive information and formatting differences before your document leaves your hands.</p></section>
+<div class="layout"><aside class="card setup">
+<h2 data-i="start">1. Choose your document</h2><label class="file"><b data-i="document">Word or PDF</b><span data-i="filehint">DOCX / PDF · up to 16 MiB</span><input id="file" type="file" accept=".docx,.pdf"></label>
+<label class="file"><b data-i="template">Reference template (optional)</b><span data-i="templatehint">DOCX · compare declared formatting</span><input id="template" type="file" accept=".docx"></label>
+<button id="inspect" class="primary" data-i="scan">Run local check</button>
+<p class="muted" data-i="privacy">Files are read in memory and never modified. The report stays in this browser unless you save it.</p>
+<hr><h2 data-i="aiHeader">2. Optional AI review</h2><label for="model" data-i="modelLabel">Installed Ollama model</label><input id="model" value="qwen3:4b" type="text" spellcheck="false">
+<label class="consent"><input type="checkbox" id="consent"><span data-i="consent">I agree to send the first 4,000 extracted characters to my local Ollama. I have disabled Ollama cloud.</span></label>
+<button id="ai" disabled data-i="aiButton">Review text with local AI</button><p class="muted" data-i="aiHint">Optional; Ollama and a local model are required. The model unloads after the request.</p>
+</aside>
+<section class="card results" aria-live="polite">
+<div class="results-head"><div><p class="eyebrow" data-i="reportEyebrow">FINDINGS</p><h2 id="reportTitle" data-i="reportTitle">Review report</h2></div><button id="save" disabled data-i="export">Export JSON</button></div>
+<p id="status" role="status" data-i="ready">Choose a document to begin. No AI is required for basic checks.</p>
+<div id="summary" class="summary" hidden><div><strong id="privacyN">0</strong><span data-i="privacyN">Privacy</span></div><div><strong id="formatN">0</strong><span data-i="formatN">Formatting</span></div><div><strong id="coverageN">0</strong><span data-i="coverageN">Coverage</span></div></div>
+<div id="filterWrap" class="filters" hidden><label for="filter" data-i="filter">Show:</label> <select id="filter"><option value="all" data-i="all">All</option><option value="privacy" data-i="privacyN">Privacy</option><option value="format" data-i="formatN">Formatting</option><option value="coverage" data-i="coverageN">Coverage</option></select></div>
+<div id="findings"></div>
+<div id="limitations" class="limits" hidden><h3 data-i="limitations">Coverage &amp; limitations</h3><ul id="limitItems"></ul></div>
+<div id="aiResult" class="ai-result" hidden><h3 data-i="aiResult">AI suggestions (excerpt only)</h3><pre id="aiText"></pre></div>
+</section></div>
+<footer data-i="footer">Candidate findings, not a safety certificate. Always review the original document. No automated redaction.</footer>
+</main></body></html>
